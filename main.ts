@@ -1,15 +1,20 @@
-// Entry for make.fun "AI Stocks or Bitcoin: One Line, One Year Out".
-// Writes exactly one committed line (<=180 chars) to /output/entry.txt.
-// Locally: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Capex Has Receipts — one committed call, AI stocks over Bitcoin,
+// a year out, in a single line.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const line = `AI stocks beat Bitcoin this year: earnings compound, capex already signed the purchase orders, and Bitcoin is still waiting on a greater fool.`;
+const call =
+  'AI stocks beat Bitcoin this year: earnings compound, capex already signed the purchase orders, and Bitcoin is still waiting on a greater fool.';
 
-if ([...line].length > 180) throw new Error(`line too long: ${[...line].length}`);
-if (line.includes('\n')) throw new Error('line must be one line');
+const size = [...call].length;
+if (size > 180) {
+  throw new Error(`the call runs ${size} characters, over the 180 cap`);
+}
+if (call.includes('\n')) {
+  throw new Error('one line, one call');
+}
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), line + '\n', 'utf8');
-console.log(`wrote ${[...line].length} chars`);
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, 'entry.txt'), call + '\n', 'utf8');
+console.log(`capex committed in ${size} characters`);
