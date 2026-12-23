@@ -1,5 +1,5 @@
-// Capex Has Receipts — one committed call, AI stocks over Bitcoin,
-// a year out, in a single line.
+// Capex Has Receipts
+// One committed call, AI stocks over Bitcoin, a year out.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -17,4 +17,4 @@ if (call.includes('\n')) {
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'entry.txt'), call + '\n', 'utf8');
-console.log(`capex committed in ${size} characters`);
+console.log(`capex has receipts (${size} characters)`);
